@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Cars - Your Trusted Car Dealer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f0f0f0" width="1200" height="600"/><text x="600" y="300" text-anchor="middle" font-size="24" fill="%23999">Premium Cars Background</text></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ffd700, #ffed4a);
+            color: #333;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Contact Info Section */
+        .contact-info {
+            background: white;
+            padding: 4rem 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transform: translateY(0);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        /* Map Section */
+        .map-section {
+            background: #f8f9fa;
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .map-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(45deg, #e3f2fd, #bbdefb);
+            height: 400px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #666;
+            border: 2px dashed #90caf9;
+        }
+
+        /* Cars Gallery Page */
+        .cars-page {
+            display: none;
+            padding: 120px 0 4rem;
+        }
+
+        /* Search Bar Styles */
+        .search-section {
+            background: white;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: #2a5298;
+            box-shadow: 0 0 20px rgba(42, 82, 152, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .search-results-info {
+            text-align: center;
+            margin: 1rem 0;
+            color: #666;
+            font-style: italic;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .car-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #666;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .car-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 2s infinite;
+        }
+
+        .car-info {
+            padding: 1.5rem;
+        }
+
+        .car-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .car-details {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .car-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2a5298;
+            margin-bottom: 1rem;
+        }
+
+        .contact-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #ffd700, #ffed4a);
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Enhanced Contact Modal */
+        .contact-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: slideIn 0.3s ease;
+        }
+
+        .modal-content h3 {
+            color: #2a5298;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .modal-content p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .contact-details {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0.8rem 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.3rem;
+            color: #ffd700;
+        }
+
+        .close-modal {
+            background: linear-gradient(45deg, #ffd700, #ffed4a);
+            color: #333;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .close-modal:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { 
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0;
+            }
+            to { 
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #1e3c72, #2a5298);
+                flex-direction: column;
+                padding: 2rem 0;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .cta-button {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+
+            .info-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">🚗 Premium Cars</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('cars')">Our Cars</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <div id="homePage">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Find Your Perfect Car</h1>
+                    <p>Premium quality vehicles at unbeatable prices. Your dream car awaits!</p>
+                    <a href="#" class="cta-button" onclick="showPage('cars')">View Our Cars</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-info" id="contact">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <i>📞</i>
+                        <h3>رقم الهاتف - Phone Number</h3>
+                        <p>0555 123 456<br>0777 987 654</p>
+                    </div>
+                    <div class="info-card">
+                        <i>📧</i>
+                        <h3>البريد الإلكتروني - Email</h3>
+                        <p>info@premiumcars.dz<br>sales@premiumcars.dz</p>
+                    </div>
+                    <div class="info-card">
+                        <i>📍</i>
+                        <h3>عنواننا - Our Address</h3>
+                        <p>123 شارع السيارات<br>الجزائر العاصمة، الجزائر<br>Algeria</p>
+                    </div>
+                    <div class="info-card">
+                        <i>⏰</i>
+                        <h3>ساعات العمل - Business Hours</h3>
+                        <p>الأحد - الخميس: 9:00 ص - 7:00 م<br>الجمعة - السبت: 10:00 ص - 6:00 م</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="map-section">
+            <div class="container">
+                <h2 class="section-title">Find Us</h2>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        🗺️ Interactive Map Location<br>
+                        <small>Replace this with your Google Maps embed code</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Cars Gallery Page -->
+    <div id="carsPage" class="cars-page">
+        <div class="container">
+            <h2 class="section-title">مجموعة سياراتنا المميزة - Our Premium Car Collection</h2>
+            
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        class="search-box" 
+                        id="carSearch"
+                        placeholder="🔍 ابحث عن السيارة بالاسم... Search by car name..."
+                        onkeyup="searchCars()"
+                    >
+                    <span class="search-icon" onclick="searchCars()">🔍</span>
+                </div>
+                <div class="search-results-info" id="searchInfo"></div>
+            </div>
+            
+            <div class="cars-grid" id="carsGrid">
+                <div class="car-card">
+                    <div class="car-image">🚗 Upload Car Image Here</div>
+                    <div class="car-info">
+                        <h3>2023 BMW X5</h3>
+                        <div class="car-details">
+                            سنة الصنع: 2023 | المسافة: 15,000 كم | الوقود: بنزين | ناقل الحركة: أوتوماتيكي
+                        </div>
+                        <div class="car-price">6,200,000 دج</div>
+                        <button class="contact-btn" onclick="contactAboutCar('BMW X5', '6,200,000 دج')">اتصل بنا - Contact Us</button>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <div class="car-image">🚗 Upload Car Image Here</div>
+                    <div class="car-info">
+                        <h3>2022 Mercedes C-Class</h3>
+                        <div class="car-details">
+                            سنة الصنع: 2022 | المسافة: 22,000 كم | الوقود: بنزين | ناقل الحركة: أوتوماتيكي
+                        </div>
+                        <div class="car-price">5,200,000 دج</div>
+                        <button class="contact-btn" onclick="contactAboutCar('Mercedes C-Class', '5,200,000 دج')">اتصل بنا - Contact Us</button>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <div class="car-image">🚗 Upload Car Image Here</div>
+                    <div class="car-info">
+                        <h3>2023 Audi A4</h3>
+                        <div class="car-details">
+                            سنة الصنع: 2023 | المسافة: 8,500 كم | الوقود: بنزين | ناقل الحركة: أوتوماتيكي
+                        </div>
+                        <div class="car-price">5,800,000 دج</div>
+                        <button class="contact-btn" onclick="contactAboutCar('Audi A4', '5,800,000 دج')">اتصل بنا - Contact Us</button>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <div class="car-image">🚗 Upload Car Image Here</div>
+                    <div class="car-info">
+                        <h3>2021 Tesla Model 3</h3>
+                        <div class="car-details">
+                            سنة الصنع: 2021 | المسافة: 35,000 كم | الوقود: كهربائي | ناقل الحركة: أوتوماتيكي
+                        </div>
+                        <div class="car-price">4,460,000 دج</div>
+                        <button class="contact-btn" onclick="contactAboutCar('Tesla Model 3', '4,460,000 دج')">اتصل بنا - Contact Us</button>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <div class="car-image">🚗 Upload Car Image Here</div>
+                    <div class="car-info">
+                        <h3>2023 Lexus RX</h3>
+                        <div class="car-details">
+                            سنة الصنع: 2023 | المسافة: 12,000 كم | الوقود: هايبرد | ناقل الحركة: أوتوماتيكي
+                        </div>
+                        <div class="car-price">6,600,000 دج</div>
+                        <button class="contact-btn" onclick="contactAboutCar('Lexus RX', '6,600,000 دج')">اتصل بنا - Contact Us</button>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <div class="car-image">🚗 Upload Car Image Here</div>
+                    <div class="car-info">
+                        <h3>2022 Porsche Cayenne</h3>
+                        <div class="car-details">
+                            سنة الصنع: 2022 | المسافة: 18,500 كم | الوقود: بنزين | ناقل الحركة: أوتوماتيكي
+                        </div>
+                        <div class="car-price">9,120,000 دج</div>
+                        <button class="contact-btn" onclick="contactAboutCar('Porsche Cayenne', '9,120,000 دج')">اتصل بنا - Contact Us</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Contact Modal -->
+    <div id="contactModal" class="contact-modal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <h3>
+                <span>🚗</span>
+                <span id="modalCarName">السيارة المختارة</span>
+            </h3>
+            <p>نشكرك لاهتمامك بهذه السيارة المميزة! يسعدنا أن نساعدك في الحصول على سيارة أحلامك.</p>
+            
+            <div class="contact-details">
+                <div class="contact-item">
+                    <i>📞</i>
+                    <span>0555 123 456 | 0777 987 654</span>
+                </div>
+                <div class="contact-item">
+                    <i>📧</i>
+                    <span>info@premiumcars.dz</span>
+                </div>
+                <div class="contact-item">
+                    <i>📍</i>
+                    <span>123 شارع السيارات، الجزائر العاصمة</span>
+                </div>
+                <div class="contact-item">
+                    <i>💰</i>
+                    <span>السعر: <span id="modalPrice"></span></span>
+                </div>
+            </div>
+            
+            <p style="font-size: 0.9rem; margin-top: 1rem;">
+                💡 نصيحة: اتصل الآن للحصول على أفضل العروض والخصومات الحصرية!
+            </p>
+            
+            <button class="close-modal" onclick="closeModal()">إغلاق - Close</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Premium Cars. All rights reserved. | Designed with ❤️ for car enthusiasts</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function showPage(page) {
+            const homePage = document.getElementById('homePage');
+            const carsPage = document.getElementById('carsPage');
+            
+            if (page === 'home') {
+                homePage.style.display = 'block';
+                carsPage.style.display = 'none';
+            } else if (page === 'cars') {
+                homePage.style.display = 'none';
+                carsPage.style.display = 'block';
+            }
+            
+            // Close mobile menu
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        function contactAboutCar(carName, price) {
+            document.getElementById('modalCarName').textContent = carName;
+            document.getElementById('modalPrice').textContent = price;
+            document.getElementById('contactModal').style.display = 'block';
+        }
+
+        function closeModal(event) {
+            const modal = document.getElementById('contactModal');
+            if (event && event.target !== modal) return;
+            modal.style.display = 'none';
+        }
+
+        function searchCars() {
+            const searchTerm = document.getElementById('carSearch').value.toLowerCase();
+            const carCards = document.querySelectorAll('.car-card');
+            const searchInfo = document.getElementById('searchInfo');
+            let visibleCount = 0;
+            
+            carCards.forEach(card => {
+                const carName = card.querySelector('h3').textContent.toLowerCase();
+                if (carName.includes(searchTerm) || searchTerm === '') {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            if (searchTerm === '') {
+                searchInfo.textContent = '';
+            } else if (visibleCount === 0) {
+                searchInfo.textContent = `❌ لم يتم العثور على سيارات تحتوي على "${searchTerm}" - No cars found containing "${searchTerm}"`;
+                searchInfo.style.color = '#ff6b6b';
+            } else {
+                searchInfo.textContent = `✅ تم العثور على ${visibleCount} سيارة - Found ${visibleCount} car(s)`;
+                searchInfo.style.color = '#51cf66';
+            }
+        }
+
+        // Enhanced search with Enter key support
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchBox = document.getElementById('carSearch');
+            if (searchBox) {
+                searchBox.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        searchCars();
+                    }
+                });
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') === '#contact') {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(30, 60, 114, 0.95)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #1e3c72, #2a5298)';
+            }
+        });
+    </script>
+</body>
+</html>
